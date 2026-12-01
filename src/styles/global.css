@@ -1781,6 +1781,7 @@ button { background: none; border: none; color: inherit; cursor: none; font: inh
 .case-slider__track::-webkit-scrollbar { display: none; }
 .case-slide { flex: 0 0 100%; scroll-snap-align: center; }
 @media (min-width: 900px) { .case-slide { flex-basis: 70%; } }
+.case-slide:has(.device--phone) { flex-basis: auto; }
 
 @media (max-width: 768px) {
   .case-section { grid-template-columns: 1fr; gap: 12px; }
