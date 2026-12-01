@@ -300,7 +300,7 @@ function BlogCard({ article, index, onClick }) {
 /* ── Inline pictograms for each article ── */
 function BlogPictogram({ index, hovered }) {
   const stroke = hovered ? '#1a1a1a' : '#999';
-  const accent = hovered ? '#7779f0' : '#bbb';
+  const accent = hovered ? '#ffffff' : '#8a8a8a';
   const sw = 1.2;
 
   const pictograms = [
@@ -355,7 +355,7 @@ function BlogPictogram({ index, hovered }) {
 /* ── Large pictogram for article detail view ── */
 function ArticlePictogram({ index }) {
   const s = '#bbb';
-  const a = '#7779f0';
+  const a = '#ffffff';
   const w = 1;
 
   const pictograms = [

@@ -89,11 +89,11 @@ function MouseTilt({ children, className }) {
   );
 }
 
-/* Colors — purple-based process palette (from site's #7779f0) */
-const lime = '#7779f0';          /* site purple (primary accent) */
-const lav  = '#b8b9ff';          /* lighter tint (secondary accent) */
-const dimLime = 'rgba(119,121,240,0.25)';
-const dimLav  = 'rgba(184,185,255,0.18)';
+/* Colors — monochrome process palette */
+const lime = '#ffffff';          /* site purple (primary accent) */
+const lav  = '#9a9a9a';          /* lighter tint (secondary accent) */
+const dimLime = 'rgba(255,255,255,0.25)';
+const dimLav  = 'rgba(255,255,255,0.18)';
 const faint = 'rgba(255,255,255,0.10)';
 
 /* Pixel-art octagonal circle — only H/V moves for that 8-bit look */
@@ -644,7 +644,7 @@ function PictogramRefine({ visible }) {
       {/* Center divider / slider — moves with mouse X */}
       <g style={{ transform: `translate(${sliderX}px, 0)`, transition: t }}>
         <line x1="200" y1="80" x2="200" y2="300" stroke={lime} strokeWidth="1.5" className="draw" />
-        <rect x="192" y="182" width="16" height="16" stroke={lime} strokeWidth={active ? 1.6 : 1.2} fill="#0e0c24" className="draw" style={{ transition: 'stroke-width 0.2s ease' }} />
+        <rect x="192" y="182" width="16" height="16" stroke={lime} strokeWidth={active ? 1.6 : 1.2} fill="#000000" className="draw" style={{ transition: 'stroke-width 0.2s ease' }} />
         <path d="M194,188 H188" stroke={lime} strokeWidth="1" fill="none" className="draw-delay" />
         <path d="M206,188 H212" stroke={lime} strokeWidth="1" fill="none" className="draw-delay" />
         <path d="M194,192 H188" stroke={lime} strokeWidth="1" fill="none" className="draw-delay" />
@@ -838,7 +838,7 @@ export default function HowIWorkSection() {
   const introVisible = useScrollVisible(introRef, 0.3);
 
   return (
-    <div className="process-section" style={{ background: '#0e0c24' }}>
+    <div className="process-section" style={{ background: '#000000' }}>
       <Starfield count={25} />
 
       <div ref={introRef} className="process-intro">

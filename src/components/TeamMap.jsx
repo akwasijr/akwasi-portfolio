@@ -6,9 +6,9 @@ import { feature } from 'topojson-client';
 const GEO_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
 const teamColors = {
-  'EMEA': '#7E80EE',
-  'ATZ': '#F2A573',
-  'APJ': '#F45A9B',
+  'EMEA': '#ffffff',
+  'ATZ': '#9a9a9a',
+  'APJ': '#ffffff',
 };
 
 const members = [

@@ -82,7 +82,7 @@ export default function AnimatedGradient() {
     const startTime = performance.now();
 
     const draw = (now) => {
-      ctx.fillStyle = '#001a08';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, w, h);
 
       const elapsed = now - startTime;

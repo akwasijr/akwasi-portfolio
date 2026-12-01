@@ -73,9 +73,9 @@ function StrokeIcon({ src, visible }) {
         setOriginalSvg(text);
         const stroked = text
           .replace(/fill="(?!none)[^"]*"/g, 'fill="none"')
-          .replace(/<path(?![^>]*stroke)/g, '<path stroke="#7779f0" stroke-width="0.7"')
-          .replace(/<circle(?![^>]*stroke)/g, '<circle stroke="#7779f0" stroke-width="0.7"')
-          .replace(/<rect(?![^>]*stroke)/g, '<rect stroke="#7779f0" stroke-width="0.7"');
+          .replace(/<path(?![^>]*stroke)/g, '<path stroke="#ffffff" stroke-width="0.7"')
+          .replace(/<circle(?![^>]*stroke)/g, '<circle stroke="#ffffff" stroke-width="0.7"')
+          .replace(/<rect(?![^>]*stroke)/g, '<rect stroke="#ffffff" stroke-width="0.7"');
         setStrokeSvg(stroked);
       });
   }, [src]);
@@ -204,8 +204,8 @@ function ScrollPath({ wrapperRef }) {
       preserveAspectRatio="none"
       style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}
     >
-      <path d={d} fill="none" stroke="rgba(198,239,77,0.08)" strokeWidth="2" />
-      <path ref={pathRef} d={d} fill="none" stroke="#c6ef4d" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.6" />
+      <path d={d} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
+      <path ref={pathRef} d={d} fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.6" />
     </svg>
   );
 }

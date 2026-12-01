@@ -7,15 +7,15 @@ import ScrollReveal from '../components/ScrollReveal';
 import Starfield from '../components/Starfield';
 
 const disciplines = [
-  { abbr: 'AI',  name: 'AI Experience Design',  color: '#c6ef4d', orbit: 3.0, speed: 0.3, offset: 0 },
-  { abbr: 'UX',  name: 'Product Design',        color: '#7779f0', orbit: 3.0, speed: 0.3, offset: Math.PI },
-  { abbr: 'DEV', name: 'Product Development',    color: '#a5a5f6', orbit: 4.5, speed: 0.2, offset: Math.PI * 0.4 },
-  { abbr: 'SYS', name: 'Design Systems',         color: '#a5a5f6', orbit: 4.5, speed: 0.2, offset: Math.PI * 1.4, dimmed: true },
-  { abbr: 'WRK', name: 'Workshop Facilitation',  color: '#c6ef4d', orbit: 6.0, speed: 0.12, offset: Math.PI * 0.8, dimmed: true },
-  { abbr: 'VIZ', name: 'Data Visualization',     color: '#7779f0', orbit: 6.0, speed: 0.12, offset: Math.PI * 1.8, dimmed: true },
+  { abbr: 'AI',  name: 'AI Experience Design',  color: '#ffffff', orbit: 3.0, speed: 0.3, offset: 0 },
+  { abbr: 'UX',  name: 'Product Design',        color: '#8a8a8a', orbit: 3.0, speed: 0.3, offset: Math.PI },
+  { abbr: 'DEV', name: 'Product Development',    color: '#c7c7c7', orbit: 4.5, speed: 0.2, offset: Math.PI * 0.4 },
+  { abbr: 'SYS', name: 'Design Systems',         color: '#c7c7c7', orbit: 4.5, speed: 0.2, offset: Math.PI * 1.4, dimmed: true },
+  { abbr: 'WRK', name: 'Workshop Facilitation',  color: '#ffffff', orbit: 6.0, speed: 0.12, offset: Math.PI * 0.8, dimmed: true },
+  { abbr: 'VIZ', name: 'Data Visualization',     color: '#8a8a8a', orbit: 6.0, speed: 0.12, offset: Math.PI * 1.8, dimmed: true },
 ];
 
-function OrbitRing({ radius, color = '#7779f0' }) {
+function OrbitRing({ radius, color = '#8a8a8a' }) {
   const points = [];
   for (let i = 0; i <= 128; i++) {
     const angle = (i / 128) * Math.PI * 2;
@@ -54,10 +54,10 @@ function Satellite({ data }) {
         }}>
           <div style={{
             width: '64px', height: '64px', borderRadius: '0',
-            border: '2.5px solid ' + data.color,
+            border: 'none',
             background: 'rgba(255,255,255,0.92)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '17px', fontWeight: 700, color: '#00330f',
+            fontSize: '17px', fontWeight: 700, color: '#000000',
           }}>
             {data.abbr}
           </div>
@@ -78,10 +78,10 @@ function CenterBadge() {
     <Html center style={{ pointerEvents: 'none' }}>
       <div style={{
         width: '80px', height: '80px', borderRadius: '0',
-        background: '#00330f', border: '2px solid #c6ef4d',
+        background: '#000000',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700,
-        fontSize: '28px', color: '#c6ef4d',
+        fontSize: '28px', color: '#ffffff',
       }}>
         AF
       </div>
@@ -104,9 +104,9 @@ function Scene() {
       <directionalLight position={[5, 5, 5]} intensity={0.8} />
 
       <group ref={groupRef} rotation={[Math.PI * 0.22, 0.15, 0]}>
-        <OrbitRing radius={3.0} color="#c6ef4d" />
-        <OrbitRing radius={4.5} color="#a5a5f6" />
-        <OrbitRing radius={6.0} color="#7779f0" />
+        <OrbitRing radius={3.0} color="#ffffff" />
+        <OrbitRing radius={4.5} color="#c7c7c7" />
+        <OrbitRing radius={6.0} color="#8a8a8a" />
 
         <group>
           <CenterBadge />

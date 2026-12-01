@@ -89,7 +89,7 @@ export default function TableOfContentsSection({ onOpenPage, pageOpen }) {
             text="AF"
             style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontWeight: 700, fontSize: '48px', color: '#c6ef4d',
+              fontWeight: 700, fontSize: '48px', color: 'var(--ink)',
               letterSpacing: '-0.02em',
               display: 'block',
             }}
@@ -120,13 +120,13 @@ export default function TableOfContentsSection({ onOpenPage, pageOpen }) {
                   onOpenPage && onOpenPage(item.id, y);
                 }}
                 style={{
-                  backgroundColor: isHovered ? '#c6ef4d' : 'rgba(255,255,255,0)',
-                  color: isHovered ? '#00330f' : '#ffffff',
+                  backgroundColor: isHovered ? 'var(--ink)' : 'transparent',
+                  color: isHovered ? 'var(--paper)' : 'var(--ink)',
                 }}
               >
                 <span
                   className="toc-row__label"
-                  style={{ color: isHovered ? 'rgba(0,51,15,0.5)' : undefined }}
+                  style={{ color: isHovered ? 'var(--paper)' : undefined }}
                 >
                   {item.label}
                 </span>

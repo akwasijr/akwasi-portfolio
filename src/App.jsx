@@ -13,6 +13,8 @@ import CaseStudiesSection from './sections/CaseStudies';
 import CTASection from './sections/CTA';
 import BlogSection from './sections/Blog';
 import PixelRipple from './components/PixelRipple';
+import StickyName from './components/StickyName';
+import ContactSection from './sections/Contact';
 import CookieConsent from './components/CookieConsent';
 import { trackPage } from './lib/analytics';
 
@@ -21,21 +23,7 @@ const pageComponents = {
   'how-i-work': () => <HowIWorkSection />,
   'selected-work': () => <CaseStudiesSection />,
   'writing': () => <BlogSection />,
-  'contact': () => (
-    <section className="section section--dark" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div className="section-inner" style={{ textAlign: 'center' }}>
-        <h2 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', fontFamily: 'var(--font-family-display)' }}>
-          Let's talk
-        </h2>
-        <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.5)', marginTop: '24px', maxWidth: '500px', margin: '24px auto 0' }}>
-          akwasi@outlook.com
-        </p>
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.35)', marginTop: '8px' }}>
-          +1 470 244 9539 / +31 6 340 15 149
-        </p>
-      </div>
-    </section>
-  ),
+  'contact': (onClose) => <ContactSection onClose={onClose} />,
 };
 
 const pageTitles = {
@@ -78,6 +66,12 @@ export default function App() {
     }
   }, []);
 
+  const handleGoHome = useCallback(() => {
+    setActivePage(null);
+    const scroller = document.querySelector('.scroll-container');
+    if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && activePage) {
@@ -88,7 +82,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activePage, handleClosePage]);
 
-  const PageContent = activePage ? pageComponents[activePage] : null;
+  const renderPage = activePage ? pageComponents[activePage] : null;
 
   const currentPath = isBlogRoute ? '/blog' : activePage ? `/${activePage}` : '/';
 
@@ -111,6 +105,7 @@ export default function App() {
     <>
       <CustomCursor />
       <PixelRipple />
+      <StickyName pinned={!!activePage} onHome={handleGoHome} />
       <div ref={containerRef} className="scroll-container">
         <HeroSection />
         <TableOfContentsSection onOpenPage={handleOpenPage} pageOpen={!!activePage} />
@@ -118,7 +113,7 @@ export default function App() {
       </div>
 
       <AnimatePresence mode="wait">
-        {activePage && PageContent && (
+        {activePage && renderPage && (
           <FullPageOverlay
             key={activePage}
             pageId={activePage}
@@ -126,7 +121,7 @@ export default function App() {
             originY={originY}
             onClose={handleClosePage}
           >
-            <PageContent />
+            {renderPage(handleClosePage)}
           </FullPageOverlay>
         )}
       </AnimatePresence>

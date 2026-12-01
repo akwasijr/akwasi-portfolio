@@ -187,7 +187,7 @@ export default function WhatWeDoSection() {
   const badgeY = scrollY * -0.08;
 
   return (
-    <div style={{ position: 'relative', background: '#00330f' }}>
+    <div style={{ position: 'relative', background: 'var(--paper)' }}>
       <Starfield count={25} />
 
       {/* Circle badge — parallax + spin */}
@@ -200,10 +200,10 @@ export default function WhatWeDoSection() {
           className="wwd-badge"
           style={{
             width: '100%', height: '100%', borderRadius: '0',
-            background: '#00330f', border: '2px solid rgba(198,239,77,0.3)',
+            background: 'var(--paper)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700,
-            fontSize: '24px', color: '#c6ef4d',
+            fontSize: '24px', color: 'var(--ink)',
           }}
         >
           AF

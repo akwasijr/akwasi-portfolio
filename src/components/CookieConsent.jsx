@@ -10,17 +10,15 @@ const BANNER_STYLE = {
   zIndex: 9999,
   maxWidth: '440px',
   margin: '0 auto',
-  background: 'rgba(10, 14, 12, 0.92)',
+  background: 'rgba(0, 0, 0, 0.94)',
   backdropFilter: 'blur(12px)',
   WebkitBackdropFilter: 'blur(12px)',
-  border: '1px solid rgba(255,255,255,0.12)',
   borderRadius: '12px',
   padding: '20px',
   color: 'rgba(255,255,255,0.85)',
   fontFamily: "'IBM Plex Mono', 'SF Mono', Menlo, monospace",
   fontSize: '13px',
   lineHeight: 1.5,
-  boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
 };
 
 const ACTIONS_STYLE = {
@@ -57,7 +55,7 @@ export default function CookieConsent({ currentPath = '/' }) {
 
   return (
     <aside style={BANNER_STYLE} aria-label="Cookie consent">
-      <strong style={{ display: 'block', fontWeight: 600, color: '#c6ef4d', marginBottom: '8px' }}>
+      <strong style={{ display: 'block', fontWeight: 600, color: '#ffffff', marginBottom: '8px' }}>
         Privacy
       </strong>
       <p style={{ margin: 0, color: 'rgba(255,255,255,0.7)' }}>
@@ -71,9 +69,9 @@ export default function CookieConsent({ currentPath = '/' }) {
           onClick={() => choose('decline')}
           style={{
             ...BTN_BASE,
-            background: 'rgba(255,255,255,0.06)',
-            color: 'rgba(255,255,255,0.7)',
-            border: '1px solid rgba(255,255,255,0.15)',
+            background: 'rgba(255,255,255,0.1)',
+            color: 'rgba(255,255,255,0.75)',
+            border: 'none',
           }}
         >
           Decline
@@ -83,9 +81,9 @@ export default function CookieConsent({ currentPath = '/' }) {
           onClick={() => choose('accept')}
           style={{
             ...BTN_BASE,
-            background: '#c6ef4d',
-            color: '#00330f',
-            border: '1px solid #c6ef4d',
+            background: '#ffffff',
+            color: '#000000',
+            border: 'none',
           }}
         >
           Accept analytics

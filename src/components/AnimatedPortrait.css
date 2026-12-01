@@ -1,0 +1,60 @@
+.portrait-interaction {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--portrait-paper);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portrait-interaction:hover:not(:disabled) .animated-portrait {
+  opacity: 1;
+}
+
+.portrait-interaction:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.portrait-interaction:focus-visible {
+  outline: 2px solid var(--portrait-paper);
+  outline-offset: var(--space-2);
+}
+
+.portrait-interaction:disabled {
+  cursor: default;
+}
+
+.animated-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.animated-portrait__head,
+.animated-portrait__eyes,
+.animated-portrait__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animated-portrait__eyes--blink {
+  animation: portrait-blink var(--portrait-blink-duration) ease-in-out;
+}
+
+@keyframes portrait-blink {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-portrait__eyes--blink {
+    animation: none;
+  }
+}

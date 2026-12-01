@@ -1,44 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import Starfield from '../components/Starfield';
-import ShootingStars from '../components/ShootingStars';
-
-const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!?';
-
-function ShuffleText({ text, className }) {
-  const [display, setDisplay] = useState(text);
-  const rafRef = useRef(null);
-  const iterRef = useRef(0);
-
-  const scramble = useCallback(() => {
-    iterRef.current = 0;
-    const resolve = () => {
-      iterRef.current += 1;
-      const result = text.split('').map((char, i) => {
-        if (i < iterRef.current) return text[i];
-        return CHARS[Math.floor(Math.random() * CHARS.length)];
-      }).join('');
-      setDisplay(result);
-      if (iterRef.current < text.length) {
-        rafRef.current = setTimeout(resolve, 40);
-      }
-    };
-    resolve();
-  }, [text]);
-
-  const reset = useCallback(() => {
-    if (rafRef.current) clearTimeout(rafRef.current);
-    setDisplay(text);
-  }, [text]);
-
-  useEffect(() => () => { if (rafRef.current) clearTimeout(rafRef.current); }, []);
-
-  return (
-    <span className={className} onMouseEnter={scramble} onMouseLeave={reset} style={{ cursor: 'default' }}>
-      {display}
-    </span>
-  );
-}
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -69,8 +31,8 @@ const ASCII_SURNAME = [
 const ROLE_LINE = '  >> AI × UX × PRODUCT';
 
 const headingLines = [
-  { text: 'Making ', word: 'AI', color: '#c6ef4d' },
-  { text: 'work for ', word: 'People', color: '#7779f0' },
+  { text: 'Making ', word: 'AI' },
+  { text: 'work for ', word: 'People' },
 ];
 
 const scrollFrames = [
@@ -116,7 +78,7 @@ function ScrollHint({ reveal }) {
         fontSize: '14px',
         lineHeight: 1.1,
         margin: 0,
-        color: '#c6ef4d',
+        color: '#ffffff',
         textAlign: 'center',
       }}>
         {scrollFrames[frame]}
@@ -206,7 +168,7 @@ function AsciiSplash({ onComplete }) {
       {/* CRT scanline overlay */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'repeating-linear-gradient(0deg, rgba(0,255,60,0.03) 0px, transparent 1px, transparent 3px)',
+        background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 3px)',
         zIndex: 2,
       }} />
 
@@ -227,7 +189,7 @@ function AsciiSplash({ onComplete }) {
 
         {/* Name */}
         {phase >= 1 && (
-          <pre style={{ color: '#c6ef4d', margin: 0, lineHeight: 1.15 }}>
+          <pre style={{ color: '#ffffff', margin: 0, lineHeight: 1.15 }}>
             {ASCII_NAME.map((line, i) => (
               <span key={`n${i}`} style={{ display: 'block' }}>
                 {line.slice(0, phase === 1 ? charIndex : line.length)}
@@ -238,7 +200,7 @@ function AsciiSplash({ onComplete }) {
 
         {/* Surname */}
         {phase >= 2 && (
-          <pre style={{ color: '#a5a5f6', margin: 0, marginTop: '2px', lineHeight: 1.15 }}>
+          <pre style={{ color: '#c7c7c7', margin: 0, marginTop: '2px', lineHeight: 1.15 }}>
             {ASCII_SURNAME.map((line, i) => (
               <span key={`s${i}`} style={{ display: 'block' }}>
                 {line.slice(0, phase === 2 ? charIndex : line.length)}
@@ -250,8 +212,8 @@ function AsciiSplash({ onComplete }) {
         {/* Role line */}
         {phase >= 3 && (
           <div style={{
-            color: '#c6ef4d', marginTop: '16px',
-            borderTop: '1px solid rgba(198,239,77,0.2)', paddingTop: '12px',
+            color: '#ffffff', marginTop: '16px',
+            borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: '12px',
           }}>
             {ROLE_LINE.slice(0, charIndex)}
             <span style={{ opacity: cursorVisible ? 1 : 0 }}>█</span>
@@ -260,7 +222,7 @@ function AsciiSplash({ onComplete }) {
 
         {/* Blinking cursor during boot/type */}
         {phase < 3 && (
-          <span style={{ color: '#c6ef4d' }}>{cursor}</span>
+          <span style={{ color: '#ffffff' }}>{cursor}</span>
         )}
       </div>
 
@@ -356,12 +318,12 @@ function CheckeredReveal({ onComplete }) {
               const localT = Math.min((t - threshold) / 0.3, 1);
               // Cycle through density chars as they appear
               const charIdx = Math.min(Math.floor(localT * chars.length), chars.length - 1);
-              ctx.fillStyle = `rgba(198,239,77,${0.3 + localT * 0.6})`;
+              ctx.fillStyle = `rgba(255,255,255,${0.3 + localT * 0.6})`;
               ctx.fillText(chars[charIdx], x + 1, y + 1);
             }
           } else if (elapsed < buildDur + holdDur) {
             // Hold: all cells show a glyph
-            ctx.fillStyle = 'rgba(198,239,77,0.9)';
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
             ctx.fillText(glyphs[cellGlyph[idx]], x + 1, y + 1);
           } else {
             // Dissolve: chars fade from top-left to bottom-right
@@ -371,7 +333,7 @@ function CheckeredReveal({ onComplete }) {
               const fadeT = Math.max(0, (dT - threshold) / 0.4);
               const alpha = Math.max(0, 0.9 - fadeT);
               if (alpha > 0.01) {
-                ctx.fillStyle = `rgba(198,239,77,${alpha})`;
+                ctx.fillStyle = `rgba(255,255,255,${alpha})`;
                 ctx.fillText(glyphs[cellGlyph[idx]], x + 1, y + 1);
               }
             }
@@ -408,7 +370,7 @@ const TSHAPES = [
   [[1,0],[1,0],[1,1]],   // L
   [[0,1],[0,1],[1,1]],   // J
 ];
-const TCOLS = ['#c6ef4d','#a5a5f6','#7779f0','#c6ef4d','#a5a5f6','#7779f0','#c6ef4d'];
+const TCOLS = ['#ffffff','#c7c7c7','#8a8a8a','#ffffff','#c7c7c7','#8a8a8a','#ffffff'];
 
 function TinyTetris() {
   const canvasRef = useRef(null);
@@ -653,7 +615,6 @@ export default function HeroSection() {
   return (
     <section ref={sectionRef} className="section section--hero-gradient" data-section="0">
       <Starfield count={25} />
-      <ShootingStars />
 
       <AnimatePresence>
         {showSplash && (
@@ -692,8 +653,8 @@ export default function HeroSection() {
           animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.9, delay: 0.1, ease }}
         >
-          <ShuffleText text="Akwasi" className="hero-name__first" />
-          <ShuffleText text="Fosuhene" className="hero-name__last" />
+          <span className="hero-name__first">Akwasi</span>
+          <span className="hero-name__last">Fosuhene</span>
         </motion.div>
 
         {/* Interactive heading with hover effects — right-aligned */}
@@ -717,7 +678,7 @@ export default function HeroSection() {
                   {line.text}
                   <span style={{ position: 'relative', display: 'inline-block' }}>
                     <motion.span
-                      style={{ display: 'inline-block', color: line.color }}
+                      style={{ display: 'inline-block', color: 'var(--ink)' }}
                       animate={isHovered
                         ? { opacity: 0, scale: 0.7, filter: 'blur(8px)' }
                         : { opacity: 1, scale: 1, filter: 'blur(0px)' }
@@ -733,7 +694,7 @@ export default function HeroSection() {
                         top: '50%',
                         display: 'inline-block',
                         fontSize: '0.8em',
-                        color: line.color,
+                        color: 'var(--ink)',
                       }}
                       animate={isHovered
                         ? { opacity: 1, scale: 1, x: '-50%', y: '-50%', rotate: 0 }

@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef, Fragment } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import ScrollReveal from '../components/ScrollReveal';
-import Starfield from '../components/Starfield';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import WorkDeck from '../components/WorkDeck';
+import useReducedMotion from '../hooks/useReducedMotion';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -10,7 +10,9 @@ const projects = [
     id: 'ey-fs-review',
     client: 'EY',
     title: 'AI FS Review Tool',
-    color: '#14130e',
+    summary: 'A guided AI review workflow that keeps auditors in control of every finding.',
+    imageSize: [1437, 794],
+    color: '#111111',
     image: '/assets/projects/ey-results.png',
     video: '/assets/projects/ey-demo.mp4',
     videoPoster: '/assets/projects/ey-demo-poster.png',
@@ -91,7 +93,9 @@ const projects = [
     id: 'icc-cpo',
     client: 'International Commercial Court',
     title: 'CPO Case Assistant',
-    color: '#0f2e2a',
+    summary: 'One workspace for case triage, deadlines and contextual AI support.',
+    imageSize: [1440, 900],
+    color: '#1a1a1a',
     image: '/assets/projects/difc-case-detail.png',
     tags: ['AI Experience', 'Legal Tech'],
     sections: [
@@ -125,7 +129,9 @@ const projects = [
     id: 'icc-drafting',
     client: 'International Commercial Court',
     title: 'Judicial Drafting',
-    color: '#142f2b',
+    summary: 'From scattered evidence to a cited first draft, with judges in control.',
+    imageSize: [1440, 900],
+    color: '#222222',
     image: '/assets/projects/difc-editor-resume.png',
     tags: ['AI Drafting', 'Judicial'],
     sections: [
@@ -160,7 +166,9 @@ const projects = [
     id: 'gcha-dashboards',
     client: 'Gulf Cultural Heritage Authority',
     title: 'Operational Excellence Suite',
-    color: '#0e1614',
+    summary: 'Six departments connected through a shared AI workspace.',
+    imageSize: [2964, 1584],
+    color: '#0a0a0a',
     image: '/assets/projects/aha-executive.png',
     tags: ['Enterprise AI', 'Government'],
     sections: [
@@ -199,6 +207,8 @@ const projects = [
     id: 'gcha-heritage',
     client: 'Gulf Cultural Heritage Authority',
     title: 'Cultural Guardians',
+    summary: 'Interactive heritage journeys with an adaptive AI guide.',
+    imageSize: [2956, 1584],
     color: '#101412',
     image: '/assets/projects/aha-sanaa.png',
     tags: ['Immersive Design', 'Cultural Heritage'],
@@ -233,7 +243,9 @@ const projects = [
     id: 'terminal42',
     client: 'Design Experiment',
     title: 'Terminal 42',
-    color: '#1a1d23',
+    summary: 'An AI-first workspace bringing the terminal, design tools and memory together.',
+    imageSize: [1440, 900],
+    color: '#191919',
     image: '/assets/projects/terminal42-splash.png',
     video: '/assets/projects/terminal42-demo.mp4',
     videoPoster: '/assets/projects/terminal42-splash.png',
@@ -275,10 +287,50 @@ const projects = [
     ],
   },
   {
+    id: 'voice-orb',
+    client: 'Independent Project',
+    title: 'Voice Orb',
+    summary: 'A visual studio for designing expressive, voice-reactive AI interfaces.',
+    imageSize: [1440, 900],
+    color: '#111111',
+    image: '/assets/projects/orb-studio.png',
+    tags: ['AI Experience', 'Creative Tools', 'WebGL'],
+    lead: 'A hands-on studio for shaping how a voice interface looks and responds. Designers can explore visual styles, tune motion and materials, preview conversation states, and export the result for an application.',
+    meta: {
+      capabilities: ['Interaction Design', 'Creative Development', 'Real-time 3D'],
+      platform: 'Web application',
+    },
+    sections: [
+      {
+        heading: 'The idea',
+        body: 'A voice interface needs to communicate more than whether a microphone is on. Listening, thinking and responding are different moments in a conversation. Voice Orb explores how form, motion and visual energy can make those moments legible without turning the interface into another chat window.',
+      },
+      {
+        heading: 'A studio, not a single effect',
+        body: 'The workspace pairs a real-time WebGL preview with editable styles, palettes, materials, particles and motion. Designers can start from a template, adjust its character, and save a variation without rebuilding the visual from scratch.',
+      },
+      {
+        heading: 'Designing the conversation',
+        body: 'State controls let designers inspect idle, listening, thinking and responding individually. Conversation simulations cover back-and-forth exchanges, interruptions, long answers and silence. Device and chat-context previews help test the same visual inside an interface rather than only as a standalone effect.',
+      },
+      {
+        heading: 'From exploration to implementation',
+        body: 'The export workflow offers React, iOS, Android and offline HTML targets. Saved templates retain the chosen settings, connecting visual exploration with an implementation handoff. Microphone input is optional; simulation lets the interaction be explored without recording audio.',
+      },
+    ],
+    images: [
+      { src: '/assets/projects/orb-studio.png', caption: 'Voice Orb studio: live preview, conversation states and visual styles', device: 'browser' },
+      { src: '/assets/projects/orb-controls.png', caption: 'Controls for entrance motion, materials, particles and voice response', device: 'browser' },
+      { src: '/assets/projects/orb-export.png', caption: 'Save a template and export for React, iOS, Android or offline HTML', device: 'browser' },
+    ],
+  },
+  {
     id: 'industry-dashboards',
     client: 'Industry Concepts',
     title: 'Other Projects',
-    color: '#141e30',
+    summary: 'Five industry dashboards designed around real operational decisions.',
+    imageSize: [1440, 900],
+    color: '#242424',
     image: '/case-studies/industry-banking/industry-banking.png',
     tags: ['Dashboard Design', 'AI Integration'],
     sections: [
@@ -309,15 +361,6 @@ const projects = [
     ],
   },
 ];
-
-function getFanTransform(offset) {
-  const abs = Math.abs(offset);
-  const sign = offset > 0 ? 1 : offset < 0 ? -1 : 0;
-  if (abs === 0) return { x: 0, rotate: 0, scale: 1, zIndex: 10, opacity: 1 };
-  if (abs === 1) return { x: sign * 180, rotate: sign * 5, scale: 0.92, zIndex: 5, opacity: 0.95 };
-  if (abs === 2) return { x: sign * 320, rotate: sign * 10, scale: 0.84, zIndex: 2, opacity: 0.8 };
-  return { x: sign * 420, rotate: sign * 14, scale: 0.78, zIndex: 1, opacity: 0.6 };
-}
 
 function DeviceImage({ src, caption, device = 'browser', alt, video, poster }) {
   const img = video
@@ -433,12 +476,33 @@ function ImageSlider({ images, title, projectTitle }) {
   );
 }
 
-function ExpandedCard({ project, cardRect, onClose }) {
+function ExpandedCard({ project, cardRect, onClose, opener }) {
+  const dialogRef = useRef(null);
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const dialog = dialogRef.current;
+    dialog.querySelector('button').focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab') return;
+      const focusable = [...dialog.querySelectorAll('button:not([disabled]), a[href], video[controls], [tabindex="0"]')]
+        .filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [onClose, opener]);
 
   // Animate from card position to fullscreen
   const startX = cardRect ? cardRect.x + cardRect.width / 2 - window.innerWidth / 2 : 0;
@@ -460,25 +524,35 @@ function ExpandedCard({ project, cardRect, onClose }) {
   ].filter(([, v]) => v && (!Array.isArray(v) || v.length));
 
   return (
-    <motion.div
+    <Motion.div
+      ref={dialogRef}
       className="case-expanded"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={`case-title-${project.id}`}
       style={{ background: project.color, '--panel': surfaces.panel, '--panel-strong': surfaces.panelStrong }}
-      initial={{ x: startX, y: startY, scaleX: startScaleX, scaleY: startScaleY, borderRadius: '0px' }}
-      animate={{ x: 0, y: 0, scaleX: 1, scaleY: 1, borderRadius: '0px' }}
-      exit={{ x: startX, y: startY, scaleX: startScaleX, scaleY: startScaleY, borderRadius: '0px' }}
-      transition={{ duration: 0.55, ease }}
+      initial={reducedMotion ? false : { x: startX, y: startY, scaleX: startScaleX, scaleY: startScaleY }}
+      animate={{ x: 0, y: 0, scaleX: 1, scaleY: 1 }}
+      exit={reducedMotion ? { opacity: 0 } : { x: startX, y: startY, scaleX: startScaleX, scaleY: startScaleY, opacity: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.28, ease }}
       onClick={onClose}
     >
-      <motion.div
+      <Motion.div
         className="case-detail"
-        initial={{ opacity: 0, y: 30 }}
+        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.4, delay: 0.25, ease }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: reducedMotion ? 0 : 0.2, delay: reducedMotion ? 0 : 0.04, ease }}
         onClick={(e) => e.stopPropagation()}
       >
+        <button type="button" className="case-detail__back" onClick={onClose}>
+          <svg className="work-arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 12H4m7-7-7 7 7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Back to work
+        </button>
         <header className="case-detail__hero">
-          <h2 className="case-detail__title">{project.title}</h2>
+          <h2 id={`case-title-${project.id}`} className="case-detail__title">{project.title}</h2>
           {project.lead && <p className="case-detail__lead">{project.lead}</p>}
           {metaItems.length > 0 && (
             <dl className="case-detail__meta">
@@ -583,167 +657,40 @@ function ExpandedCard({ project, cardRect, onClose }) {
         {galleryImages.length > 0 && (
           <ImageSlider images={galleryImages} title="Inside the product" projectTitle={project.title} />
         )}
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }
 
 export default function CaseStudiesSection() {
-  const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(null);
   const [cardRect, setCardRect] = useState(null);
-  const [entered, setEntered] = useState(false);
-  const frontCardRef = useRef(null);
-  const timerRef = useRef(null);
-  const expandedRef = useRef(expanded);
-  expandedRef.current = expanded;
-
-  // Stagger cards fanning out on mount
-  useEffect(() => {
-    const t = setTimeout(() => setEntered(true), 400);
-    return () => clearTimeout(t);
-  }, []);
+  const [opener, setOpener] = useState(null);
 
   // Intercept overlay back/close — close expanded card first
   useEffect(() => {
     const handler = (e) => {
-      if (expandedRef.current !== null) {
+      if (expanded !== null) {
         e.preventDefault();
         setExpanded(null);
       }
     };
     window.addEventListener('overlay-back', handler);
     return () => window.removeEventListener('overlay-back', handler);
+  }, [expanded]);
+
+  const openProject = useCallback((index, rect, trigger) => {
+    setCardRect(rect);
+    setOpener(trigger);
+    setExpanded(index);
   }, []);
-
-  const go = useCallback((dir) => {
-    setActive(i => {
-      const next = i + dir;
-      if (next < 0) return projects.length - 1;
-      if (next >= projects.length) return 0;
-      return next;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (expanded !== null) { clearInterval(timerRef.current); return; }
-    timerRef.current = setInterval(() => go(1), 5000);
-    return () => clearInterval(timerRef.current);
-  }, [go, expanded]);
-
-  const resetTimer = () => {
-    clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => go(1), 5000);
-  };
-
-  const handleCardClick = (i, e) => {
-    if (i === active) {
-      const el = e.currentTarget;
-      setCardRect(el.getBoundingClientRect());
-      setExpanded(i);
-    } else {
-      setActive(i);
-      resetTimer();
-    }
-  };
-
-  // Touch swipe handling
-  const touchRef = useRef({ startX: 0, startY: 0 });
-  const handleTouchStart = (e) => {
-    touchRef.current.startX = e.touches[0].clientX;
-    touchRef.current.startY = e.touches[0].clientY;
-  };
-  const handleTouchEnd = (e) => {
-    const dx = e.changedTouches[0].clientX - touchRef.current.startX;
-    const dy = e.changedTouches[0].clientY - touchRef.current.startY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0) { go(1); resetTimer(); }
-      else { go(-1); resetTimer(); }
-    }
-  };
+  const closeProject = useCallback(() => setExpanded(null), []);
 
   return (
-    <section className="section section--dark" data-section="5">
-      <Starfield count={22} />
-      <div className="section-inner">
-        <ScrollReveal>
-          <h2 className="cases-heading">Selected work</h2>
-        </ScrollReveal>
-
-        <ScrollReveal delay={0.15}>
-          <div
-            className="fan-carousel"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {projects.map((p, i) => {
-              let offset = i - active;
-              if (offset > 4) offset -= projects.length;
-              if (offset < -4) offset += projects.length;
-              const t = getFanTransform(offset);
-              const isFront = i === active;
-
-              const isLight = p.color === '#e8e0d4';
-              const textColor = isLight ? '#1a1a1a' : '#fff';
-
-              return (
-                <motion.div
-                  key={p.id}
-                  className={'fan-card' + (isFront ? ' fan-card--front' : '')}
-                  onClick={(e) => handleCardClick(i, e)}
-                  initial={{ x: 0, rotate: 0, scale: 0.85, opacity: 0, y: 60 }}
-                  animate={entered
-                    ? { x: t.x, rotate: t.rotate, scale: t.scale, opacity: t.opacity, y: 0 }
-                    : { x: 0, rotate: 0, scale: 0.85, opacity: 0, y: 60 }
-                  }
-                  whileHover={isFront ? { scale: 1.04, y: -8 } : {}}
-                  transition={{ duration: 0.7, delay: entered ? i * 0.06 : 0, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ zIndex: t.zIndex, background: p.color, transformOrigin: 'bottom center', overflow: 'hidden' }}
-                >
-                  {p.image && (
-                    <img
-                      src={p.image}
-                      alt=""
-                      style={{
-                        position: 'absolute', inset: 0, width: '100%', height: '100%',
-                        objectFit: 'cover', opacity: 0.55,
-                      }}
-                    />
-                  )}
-                  <div style={{
-                    position: 'absolute', bottom: 0, left: 0, right: 0,
-                    padding: '24px', zIndex: 1,
-                    background: `linear-gradient(to top, ${p.color} 30%, transparent 100%)`,
-                  }}>
-                    <span style={{
-                      fontSize: '11px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase',
-                      letterSpacing: '0.08em', opacity: 0.7, color: textColor,
-                    }}>{p.client}</span>
-                    <h3 style={{
-                      fontSize: '18px', fontWeight: 600, lineHeight: 1.2,
-                      marginTop: '4px', color: textColor,
-                    }}>{p.title}</h3>
-                  </div>
-                  {isFront && <span className="fan-card__hint" style={{ color: textColor }}>Tap to expand</span>}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="fan-nav">
-            <button className="fan-arrow" onClick={() => { go(-1); resetTimer(); }}>&#8592;</button>
-            <div className="fan-dots">
-              {projects.map((_, i) => (
-                <button
-                  key={i}
-                  className={"fan-dot" + (i === active ? " fan-dot--active" : "")}
-                  onClick={() => { setActive(i); resetTimer(); }}
-                />
-              ))}
-            </div>
-            <button className="fan-arrow" onClick={() => { go(1); resetTimer(); }}>&#8594;</button>
-          </div>
-        </ScrollReveal>
+    <section className="section section--dark work-section" data-section="5">
+      <div className="work-section__inner">
+        <h2 className="work-section__title">Selected work</h2>
+        <WorkDeck projects={projects} onOpen={openProject} disabled={expanded !== null} />
       </div>
 
       <AnimatePresence>
@@ -751,7 +698,8 @@ export default function CaseStudiesSection() {
           <ExpandedCard
             project={projects[expanded]}
             cardRect={cardRect}
-            onClose={() => setExpanded(null)}
+            opener={opener}
+            onClose={closeProject}
           />
         )}
       </AnimatePresence>
