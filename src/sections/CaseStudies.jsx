@@ -292,6 +292,148 @@ const projects = [
     ]
   },
   {
+    "id": "terminal42",
+    "client": "Design experiment",
+    "title": "Terminal 42",
+    "summary": "An AI-first desktop workspace that puts the terminal, design and memory in one place.",
+    "imageSize": [
+      1440,
+      900
+    ],
+    "color": "#141414",
+    "image": "/assets/projects/terminal42/cover.jpg",
+    "video": "/assets/projects/terminal42/demo.mp4",
+    "videoPoster": "/assets/projects/terminal42/poster.png",
+    "videoCaption": "A one-minute walkthrough of the workspace, brain, activity and design studio.",
+    "tags": [
+      "AI tooling",
+      "Desktop app"
+    ],
+    "lead": "Terminal 42 is my own Electron workspace that wraps the GitHub Copilot CLI with a design studio, a persistent brain and an activity log. It tests what a tool looks like when AI is the starting point, not a panel added to an existing editor.",
+    "meta": {
+      "capabilities": [
+        "Product concept",
+        "Interaction design",
+        "Electron and React build"
+      ],
+      "role": "Concept, design and build",
+      "timeline": "2026",
+      "platform": "Desktop application (macOS and Windows)"
+    },
+    "sections": [
+      {
+        "heading": "The experiment",
+        "body": "Most AI in developer tools is bolted onto an IDE as an afterthought. I kept switching between code and design tools, and re-explaining my stack at the start of every session. I wanted to see what one workspace built around the AI would feel like."
+      },
+      {
+        "heading": "What I built",
+        "body": "An Electron app with a full xterm.js terminal running the Copilot CLI, a design studio that goes from a short brief to a live, editable preview with export to Figma, and a brain for preferences and project rules. An activity dashboard tracks sessions, designs, tasks and token usage."
+      },
+      {
+        "heading": "How AI helps",
+        "body": "The copilot takes plain language in the terminal and in design chats. Brain rules are applied to every run, so the AI already knows how I work. In the design studio I can preview the exact prompt before it generates, then tweak one piece while the rest stays as it was."
+      }
+    ],
+    "problems": [
+      "AI added to IDEs as an afterthought",
+      "Constant switching between code and design tools",
+      "Re-explaining the stack every session"
+    ],
+    "images": [
+      {
+        "src": "/assets/projects/terminal42/screen-1.png",
+        "caption": "Design gallery with every generated design in one place",
+        "device": "desktop"
+      },
+      {
+        "src": "/assets/projects/terminal42/screen-2.png",
+        "caption": "Live preview next to the chat, with edit, export and Figma",
+        "device": "desktop"
+      },
+      {
+        "src": "/assets/projects/terminal42/screen-3.png",
+        "caption": "Brain holds working rules and design rules as text and a mind map",
+        "device": "desktop"
+      },
+      {
+        "src": "/assets/projects/terminal42/screen-4.png",
+        "caption": "Automations for recurring design and research tasks",
+        "device": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "voice-orb",
+    "client": "Independent project",
+    "title": "Voice Orb",
+    "summary": "A studio for designing how a voice AI assistant looks while it listens and talks.",
+    "imageSize": [
+      1440,
+      900
+    ],
+    "color": "#141414",
+    "image": "/assets/projects/voice-orb/cover.jpg",
+    "video": "/assets/projects/voice-orb/demo.mp4",
+    "videoPoster": "/assets/projects/voice-orb/poster.png",
+    "videoCaption": "Template, states, a simulated conversation, color, chat preview and export",
+    "tags": [
+      "Voice AI",
+      "WebGL"
+    ],
+    "lead": "Voice Orb is a web studio for designing expressive, voice-reactive orbs for AI assistants, with a live WebGL preview. It lets me shape how an assistant looks when it listens, thinks and replies, then export that design straight into a product.",
+    "meta": {
+      "capabilities": [
+        "Interaction and motion design",
+        "WebGL and shader build",
+        "Export to web and native apps"
+      ],
+      "role": "Concept, design and build",
+      "timeline": "2026",
+      "platform": "Web application"
+    },
+    "sections": [
+      {
+        "heading": "The idea",
+        "body": "A voice assistant has no screen layout to lean on, so its visual presence has to show whose turn it is. I wanted one place to design that presence, judge it in motion and in real product chrome, and hand it to a build without redrawing it."
+      },
+      {
+        "heading": "What I built",
+        "body": "A real-time WebGL preview with more than 30 starting presets, editable palettes, materials, particles and motion, and separate idle, listening, thinking and responding states. Conversation simulations play back and forth, interruptions, long answers and silence without a microphone, and the orb can be previewed in a phone, tablet, desktop or beside a chat transcript. Designs save as templates and export to React, iOS, Android or a single offline HTML file."
+      },
+      {
+        "heading": "How AI helps",
+        "body": "Every export carries a voice agent bridge that listens to the user's microphone and the agent's speech and moves the orb between states on its own. Each bundle also includes a wiring guide and a self-contained prompt that an AI coding tool can follow to connect the orb to a live voice agent."
+      }
+    ],
+    "problems": [
+      "Voice assistants that give no visual sign of whose turn it is",
+      "Motion that can only be judged with a live microphone",
+      "Design files that have to be rebuilt by hand for web, iOS and Android"
+    ],
+    "images": [
+      {
+        "src": "/assets/projects/voice-orb/screen-1.png",
+        "caption": "Ink preset responding, with the settings panel hidden",
+        "device": "browser"
+      },
+      {
+        "src": "/assets/projects/voice-orb/screen-2.png",
+        "caption": "Material controls beside the live preview",
+        "device": "browser"
+      },
+      {
+        "src": "/assets/projects/voice-orb/screen-3.png",
+        "caption": "A simulated conversation beside a chat transcript",
+        "device": "browser"
+      },
+      {
+        "src": "/assets/projects/voice-orb/screen-4.png",
+        "caption": "Phone preview and iOS export",
+        "device": "browser"
+      }
+    ]
+  },
+  {
     "id": "procura",
     "client": "Concept project",
     "title": "Procura",
