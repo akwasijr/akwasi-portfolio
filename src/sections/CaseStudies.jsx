@@ -149,77 +149,6 @@ const projects = [
     ]
   },
   {
-    "id": "procura",
-    "client": "Concept project",
-    "title": "Procura",
-    "summary": "An agentic procurement platform where agents run the buying and people handle exceptions.",
-    "imageSize": [
-      1440,
-      900
-    ],
-    "color": "#141414",
-    "image": "/assets/projects/procura/cover.jpg",
-    "video": "/assets/projects/procura/demo.mp4",
-    "videoPoster": "/assets/projects/procura/poster.png",
-    "videoCaption": "Walkthrough: from the command center to a handoff, a live agent-to-agent negotiation and the trust journey.",
-    "tags": [
-      "Agent experience",
-      "Procurement"
-    ],
-    "lead": "Procura is an interactive demo of a procurement platform for healthcare supply companies, where specialised agents handle sourcing, negotiation and contracting in the background. It explores what agent experience looks like in practice: a person stays in the loop only at the decisions that need judgment.",
-    "meta": {
-      "capabilities": [
-        "Agent experience design",
-        "Interaction design",
-        "Interactive prototyping"
-      ],
-      "role": "Product and UX design, prototype build",
-      "timeline": "2026",
-      "platform": "Web application"
-    },
-    "sections": [
-      {
-        "heading": "The challenge",
-        "body": "When agents negotiate with suppliers on your behalf, most of the work becomes invisible. A procurement lead still needs to know what is running, where an agent is stuck, and how far each agent is allowed to go without asking."
-      },
-      {
-        "heading": "What we built",
-        "body": "A command center that shows every agent at work and surfaces only what needs you. Handoffs that come with the agent's pick, the guardrail it hit and the alternatives. Negotiation threads where our sourcing agent talks to the supplier's sales agent in the open, and a guardrails editor written in plain language."
-      },
-      {
-        "heading": "How AI helps",
-        "body": "Agents source, counter and close deals within a spend cap and price latitude, and escalate anything above it. Each agent earns autonomy on a trust journey from supervised to trusted, based on deals closed inside policy, and policy stops still apply at every stage."
-      }
-    ],
-    "problems": [
-      "Agent work is hard to see and hard to trust",
-      "People get pulled into every decision, not just the ones that matter",
-      "Autonomy needs clear limits that can grow over time"
-    ],
-    "images": [
-      {
-        "src": "/assets/projects/procura/screen-1.png",
-        "caption": "Command center with live orchestration of every agent and what needs you",
-        "device": "desktop"
-      },
-      {
-        "src": "/assets/projects/procura/screen-2.png",
-        "caption": "A handoff above the agent's authority, approved with full context",
-        "device": "desktop"
-      },
-      {
-        "src": "/assets/projects/procura/screen-3.png",
-        "caption": "Our sourcing agent negotiating with the supplier's sales agent",
-        "device": "desktop"
-      },
-      {
-        "src": "/assets/projects/procura/screen-4.png",
-        "caption": "Trust journey: an agent earns autonomy by closing deals inside policy",
-        "device": "desktop"
-      }
-    ]
-  },
-  {
     "id": "the-kickoff",
     "client": "Personal project",
     "title": "Kickoff Hub",
@@ -358,6 +287,77 @@ const projects = [
       {
         "src": "/assets/projects/difc-wills/screen-4.png",
         "caption": "The estate map of people, roles and assets",
+        "device": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "procura",
+    "client": "Concept project",
+    "title": "Procura",
+    "summary": "An agentic procurement platform where agents run the buying and people handle exceptions.",
+    "imageSize": [
+      1440,
+      900
+    ],
+    "color": "#141414",
+    "image": "/assets/projects/procura/cover.jpg",
+    "video": "/assets/projects/procura/demo.mp4",
+    "videoPoster": "/assets/projects/procura/poster.png",
+    "videoCaption": "Walkthrough: from the command center to a handoff, a live agent-to-agent negotiation and the trust journey.",
+    "tags": [
+      "Agent experience",
+      "Procurement"
+    ],
+    "lead": "Procura is an interactive demo of a procurement platform for healthcare supply companies, where specialised agents handle sourcing, negotiation and contracting in the background. It explores what agent experience looks like in practice: a person stays in the loop only at the decisions that need judgment.",
+    "meta": {
+      "capabilities": [
+        "Agent experience design",
+        "Interaction design",
+        "Interactive prototyping"
+      ],
+      "role": "Product and UX design, prototype build",
+      "timeline": "2026",
+      "platform": "Web application"
+    },
+    "sections": [
+      {
+        "heading": "The challenge",
+        "body": "When agents negotiate with suppliers on your behalf, most of the work becomes invisible. A procurement lead still needs to know what is running, where an agent is stuck, and how far each agent is allowed to go without asking."
+      },
+      {
+        "heading": "What we built",
+        "body": "A command center that shows every agent at work and surfaces only what needs you. Handoffs that come with the agent's pick, the guardrail it hit and the alternatives. Negotiation threads where our sourcing agent talks to the supplier's sales agent in the open, and a guardrails editor written in plain language."
+      },
+      {
+        "heading": "How AI helps",
+        "body": "Agents source, counter and close deals within a spend cap and price latitude, and escalate anything above it. Each agent earns autonomy on a trust journey from supervised to trusted, based on deals closed inside policy, and policy stops still apply at every stage."
+      }
+    ],
+    "problems": [
+      "Agent work is hard to see and hard to trust",
+      "People get pulled into every decision, not just the ones that matter",
+      "Autonomy needs clear limits that can grow over time"
+    ],
+    "images": [
+      {
+        "src": "/assets/projects/procura/screen-1.png",
+        "caption": "Command center with live orchestration of every agent and what needs you",
+        "device": "desktop"
+      },
+      {
+        "src": "/assets/projects/procura/screen-2.png",
+        "caption": "A handoff above the agent's authority, approved with full context",
+        "device": "desktop"
+      },
+      {
+        "src": "/assets/projects/procura/screen-3.png",
+        "caption": "Our sourcing agent negotiating with the supplier's sales agent",
+        "device": "desktop"
+      },
+      {
+        "src": "/assets/projects/procura/screen-4.png",
+        "caption": "Trust journey: an agent earns autonomy by closing deals inside policy",
         "device": "desktop"
       }
     ]
